@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>EcoKampus Volunteer Day</title>
+    <!-- Part 2: all CSS now lives in an external stylesheet -->
+    <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+    <!--
+    Part 1 errors found (line numbers refer to the original code given):
+    Error 1 (Line 8): .banner used position: static, so the absolutely positioned .banner-text was not placed relative to the banner. Changed to position: relative.
+    Error 2 (Line 39): getElementsByClassName("slides") used the wrong class name. The class is "slide".
+    Error 3 (Line 45): slides[slideIndex] goes out of range when slideIndex equals slides.length. Changed to slides[slideIndex - 1].
+    Error 4 (Line 46): setTimeout(showSlides(), 3000) calls the function immediately. Changed to setTimeout(showSlides, 3000).
+    Error 5 (Line 51): getElementById("Join") has the wrong case. The id is "join".
+    Error 6 (Line 52): progress <= 100 lets the progress go past 100 percent. Changed to progress < 100.
+    Error 7 (Line 54): style.width = progress has no unit. Changed to progress + "%".
+    Error 8 (Line 58): querySelector("collapsible") is missing the dot class selector. Changed to ".collapsible".
+    Error 9 (Line 61): if (panel.style.display = "block") uses assignment instead of comparison. Changed to ===.
+    -->
+
+    <!-- Part 2, item 5: fixed vertical side navigation with links to page sections -->
+    <nav class="sidenav">
+        <a href="#home">Home</a>
+        <a href="#slideshow">Gallery</a>
+        <a href="#progress">Registration</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <!-- All page content is wrapped so it can be pushed right of the fixed nav -->
+    <main class="main">
+        <div class="banner" id="home">
+            <img src="banner.jpg" alt="Students cleaning the beach">
+            <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+        </div>
+
+        <div id="slideshow">
+            <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+            <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+            <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+        </div>
+
+        <!-- Part 2, item 6: progress bar with percentage text, message and Reset button -->
+        <section id="progress">
+            <h2>Volunteer Registration Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="bar"></div>
+            </div>
+            <p id="progress-text">0%</p>
+            <p id="message" class="message"></p>
+            <button type="button" id="join">Join as Volunteer</button>
+            <button type="button" id="reset">Reset</button>
+        </section>
+
+        <!-- Part 2, item 7: FAQ with three independent collapsible answers -->
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <button type="button" class="collapsible">Who can join?</button>
+            <div class="content"><p>All UMT students are welcome.</p></div>
+            <button type="button" class="collapsible">What should I bring?</button>
+            <div class="content"><p>Bring a water bottle, gloves, a hat and sunscreen.</p></div>
+            <button type="button" class="collapsible">Where do we meet?</button>
+            <div class="content"><p>Meet at the main entrance of the campus at 8:00 AM.</p></div>
+        </section>
+    </main>
+
+    <!-- Part 2, item 8: all JavaScript lives in an external file -->
+    <script src="lab7_ExerA.js"></script>
+</body>
+</html>
